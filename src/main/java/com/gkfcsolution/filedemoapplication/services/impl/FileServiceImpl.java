@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.UUID;
 
 /**
  * Created on 2025 at 12:47
@@ -28,8 +29,13 @@ public class FileServiceImpl implements FileService {
 //        File name
         String name = file.getOriginalFilename();
 
+        String randomID = UUID.randomUUID().toString();
+        String fileName = randomID.concat(name.substring(name.lastIndexOf('.')));
+
+
+
 //        Full Path
-        String filePath = path + File.separator + name;
+        String filePath = path + File.separator + fileName;
 
 //        Create Folder if Not Created
         File f = new File(path);
